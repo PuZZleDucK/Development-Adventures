@@ -1,0 +1,57 @@
+<dialog class="screenshot-viewer" aria-label="Enlarged screenshot" aria-describedby="screenshot-caption">
+  <img alt="">
+  <div class="viewer-toolbar">
+    <button type="button" aria-label="Previous screenshot">←</button>
+    <span aria-live="polite"></span>
+    <button type="button" aria-label="Next screenshot">→</button>
+    <a target="_blank" rel="noopener">Open original ↗</a>
+    <button type="button" aria-label="Close" autofocus>✕</button>
+  </div>
+  <div id="screenshot-caption" aria-live="polite"></div>
+</dialog>
+<script>
+(() => {
+  const viewer = document.querySelector('.screenshot-viewer');
+  if (!viewer.showModal) return; // Keep the ordinary full-size links in older browsers.
+  const photo = viewer.querySelector('img');
+  const original = viewer.querySelector('a');
+  const count = viewer.querySelector('span');
+  const caption = viewer.querySelector('#screenshot-caption');
+  const [previous, next, close] = viewer.querySelectorAll('button');
+  let links, index;
+
+  function show(i) {
+    index = (i + links.length) % links.length;
+    const link = links[index];
+    photo.src = original.href = link.href;
+    photo.alt = link.querySelector('img').alt;
+    count.textContent = (index + 1) + ' / ' + links.length;
+    caption.textContent = link.closest('figure').querySelector('figcaption').textContent;
+  }
+
+  document.querySelectorAll('.screenshot-grid').forEach(grid => {
+    const group = Array.from(grid.querySelectorAll('a'));
+    group.forEach((link, i) => {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        links = group;
+        show(i);
+        viewer.showModal();
+      });
+    });
+  });
+  previous.onclick = () => show(index - 1);
+  next.onclick = () => show(index + 1);
+  close.onclick = () => viewer.close();
+  viewer.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'ArrowRight') show(index + 1);
+    if (event.key === 'ArrowLeft') show(index - 1);
+  });
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+})();
+</script>
