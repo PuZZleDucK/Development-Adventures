@@ -13,7 +13,7 @@ layout: default
         <div class="article-card-body">
           <div class="article-card-heading{% if post.title-image == 'no_image.svg' or post.title-image == nil %} no-image{% endif %}">
             {% if post.title-image and post.title-image != 'no_image.svg' %}
-              <img class="article-icon" src="{{ '/assets/img/' | append: post.title-image | relative_url }}" alt="" loading="lazy">
+              {% include title-image.html post=post icon_class="article-icon" lazy=true %}
             {% endif %}
             <div>
               <div class="article-date">{{ post.date | date: "%d %B %Y" }}</div>

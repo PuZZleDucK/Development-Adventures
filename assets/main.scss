@@ -184,6 +184,11 @@ img { max-width: 100%; height: auto; }
   border-radius: .55rem;
   background: rgba(0,0,0,.22);
 }
+.article-icon.is-wide {
+  width: 6rem;
+  height: auto;
+  padding: 0;
+}
 .article-date {
   margin-bottom: .18rem;
   color: #c99b62;
@@ -253,6 +258,12 @@ img { max-width: 100%; height: auto; }
 .post-title-row { display: flex; align-items: center; gap: 1rem; }
 .post-title-row .post-title { min-width: 0; }
 .post-app-icon { width: 4rem; height: 4rem; flex: 0 0 auto; object-fit: contain; }
+.post-app-icon.is-wide {
+  width: clamp(8rem, 20vw, 10rem);
+  margin-block: .55rem;
+  height: auto;
+  border-radius: .55rem;
+}
 @media (max-width: 480px) {
   .post-title-row { display: block; }
   .post-app-icon { margin-top: .65rem; }

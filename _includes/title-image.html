@@ -1,0 +1,8 @@
+{%- assign icon_path = include.post.title-image -%}
+{%- assign first_char = icon_path | slice: 0 -%}
+{%- unless first_char == '/' -%}
+  {%- assign icon_path = icon_path | prepend: '/assets/img/' -%}
+{%- endunless -%}
+<img class="{{ include.icon_class }}{% if include.post.title-image-wide %} is-wide{% endif %}"
+     src="{{ icon_path | relative_url }}" alt="{{ include.post.title-image-alt | escape }}"
+     {% if include.post.title-image-wide %}width="160" height="90"{% else %}width="64" height="64"{% endif %}{% if include.lazy %} loading="lazy"{% endif %}>

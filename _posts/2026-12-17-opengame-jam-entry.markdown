@@ -3,6 +3,10 @@ layout: post
 title: "OpenGame jam entry"
 date: 2026-12-17 22:43:57 +1100
 permalink: /opengame-jam-entry/
+title-image: /assets/images/opengame-jam/astra-6-3/Street-Coder-Ada-card-384.avif
+title-image-alt: "Street Coder"
+title-image-wide: true
+show-title-icon: true
 ---
 
 ## The Setup

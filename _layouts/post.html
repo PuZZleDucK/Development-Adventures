@@ -6,7 +6,7 @@ layout: default
     <div class="post-kicker">Development adventure</div>
     {% if page.show-title-icon and page.title-image and page.title-image != 'no_image.svg' %}
     <div class="post-title-row">
-      <img class="post-app-icon" src="{{ '/assets/img/' | append: page.title-image | relative_url }}" alt="" width="64" height="64">
+      {% include title-image.html post=page icon_class="post-app-icon" %}
       <h1 class="post-title" itemprop="headline">{{ page.title | escape }}</h1>
     </div>
     {% else %}
